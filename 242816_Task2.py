@@ -160,12 +160,12 @@ def main():
         return
 
     print("BEING SPECIFIC, MEASURED")
-    print("prompt                  context seen    opts   bits   top next")
+    print("prompt                  context seen             opts   bits   top next")
     for context, vague, specific in prompt_pairs(tokens):
         vague_prompt = context[-1]
         specific_prompt = " ".join(context)
-        print(f"{vague_prompt:<23} {format_context(vague['context']):<15} {vague['options']:<6} {vague['bits']:.3f}  {vague['top']}")
-        print(f"{specific_prompt:<23} {format_context(specific['context']):<15} {specific['options']:<6} {specific['bits']:.3f}  {specific['top']}")
+        print(f"{vague_prompt:<23} {format_context(vague['context']):<24} {vague['options']:<6} {vague['bits']:.3f}  {vague['top']}")
+        print(f"{specific_prompt:<23} {format_context(specific['context']):<24} {specific['options']:<6} {specific['bits']:.3f}  {specific['top']}")
 
     demo = context_window_demo(tokens)
     print("\nTHE CONTEXT WINDOW")
